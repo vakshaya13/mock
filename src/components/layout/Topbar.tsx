@@ -86,7 +86,7 @@ export const Topbar: React.FC<TopbarProps> = ({
           aria-label="Global search"
         >
           <Search className="h-4 w-4 shrink-0" />
-          <span className="hidden flex-1 text-left text-sm sm:inline">Search all records...</span>
+          <span className="hidden flex-1 text-left text-sm sm:inline">Search laws, rights &amp; cases...</span>
           <kbd className="hidden rounded-md border border-slate-200 bg-white px-1.5 py-0.5 text-[10px] font-semibold text-slate-400 sm:inline dark:border-slate-700 dark:bg-slate-800">
             Ctrl K
           </kbd>
@@ -197,10 +197,13 @@ export const Topbar: React.FC<TopbarProps> = ({
           {darkMode ? <Sun className="h-4 w-4 text-amber-400" /> : <Moon className="h-4 w-4" />}
         </button>
 
-        {/* Quick report button */}
-        <button onClick={onQuickReport} className="safora-btn-primary h-9 px-3.5 py-0 text-xs sm:text-sm">
+        {/* Quick Scenario Practice button */}
+        <button
+          onClick={() => onNavigate('training')}
+          className="safora-btn-primary h-9 px-3.5 py-0 text-xs sm:text-sm"
+        >
           <Plus className="h-4 w-4" />
-          <span className="hidden sm:inline">Report Incident</span>
+          <span className="hidden sm:inline">Practice Scenario</span>
         </button>
       </div>
     </header>

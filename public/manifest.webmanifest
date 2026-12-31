@@ -1,0 +1,10 @@
+{
+  "name": "Casevia — Legal Intelligence & Awareness",
+  "short_name": "Casevia",
+  "description": "Indian legal literacy, real-life decision scenarios, AI legal tutor, and rights finder.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#070b14",
+  "theme_color": "#d4a853",
+  "orientation": "portrait-primary"
+}

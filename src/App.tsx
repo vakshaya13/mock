@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { CheckCircle2 } from 'lucide-react';
 import {
   CapaAction,
@@ -19,27 +19,72 @@ import { INITIAL_STATE } from './data/seedData';
 import { Sidebar } from './components/layout/Sidebar';
 import { Topbar } from './components/layout/Topbar';
 import { CommandPalette } from './components/layout/CommandPalette';
-import { DashboardView } from './views/DashboardView';
-import { MonitoringView } from './views/MonitoringView';
-import { IncidentsView } from './views/IncidentsView';
-import { InspectionsView } from './views/InspectionsView';
-import { PermitsView } from './views/PermitsView';
-import { HazardsView } from './views/HazardsView';
-import { RiskAssessmentView } from './views/RiskAssessmentView';
-import { CapaView } from './views/CapaView';
-import { ProjectsView } from './views/ProjectsView';
-import { ReadinessView } from './views/ReadinessView';
-import { FollowUpChecklistView } from './views/FollowUpChecklistView';
-import { ActionPlanView } from './views/ActionPlanView';
-import { TrainingView } from './views/TrainingView';
-import { AssetsView } from './views/AssetsView';
-import { EmergencyView } from './views/EmergencyView';
-import { SafetyResourcesView } from './views/SafetyResourcesView';
-import { ReportsView } from './views/ReportsView';
 import { AccessDeniedCard, AdminUsersView } from './views/AdminUsersView';
 import { LoginView } from './views/LoginView';
 import { SplashScreen } from './components/ui/SplashScreen';
 import { OnboardingView } from './views/OnboardingView';
+import { CaseviaDashboardView } from './views/CaseviaDashboardView';
+
+const LegalLibraryView = lazy(() =>
+  import('./views/LegalLibraryView').then((m) => ({ default: m.LegalLibraryView }))
+);
+const LegalScenariosView = lazy(() =>
+  import('./views/LegalScenariosView').then((m) => ({ default: m.LegalScenariosView }))
+);
+const LegalQuizView = lazy(() =>
+  import('./views/LegalQuizView').then((m) => ({ default: m.LegalQuizView }))
+);
+const LegalAssistantView = lazy(() =>
+  import('./views/LegalAssistantView').then((m) => ({ default: m.LegalAssistantView }))
+);
+const DecisionSimulatorView = lazy(() =>
+  import('./views/DecisionSimulatorView').then((m) => ({ default: m.DecisionSimulatorView }))
+);
+const LegalRightsFinderView = lazy(() =>
+  import('./views/LegalRightsFinderView').then((m) => ({ default: m.LegalRightsFinderView }))
+);
+const CyberSafetyZoneView = lazy(() =>
+  import('./views/CyberSafetyZoneView').then((m) => ({ default: m.CyberSafetyZoneView }))
+);
+const KnowYourRightsView = lazy(() =>
+  import('./views/KnowYourRightsView').then((m) => ({ default: m.KnowYourRightsView }))
+);
+const LegalMythBusterView = lazy(() =>
+  import('./views/LegalMythBusterView').then((m) => ({ default: m.LegalMythBusterView }))
+);
+const CaseStudyExplorerView = lazy(() =>
+  import('./views/CaseStudyExplorerView').then((m) => ({ default: m.CaseStudyExplorerView }))
+);
+const LegalVocabTranslatorView = lazy(() =>
+  import('./views/LegalVocabTranslatorView').then((m) => ({ default: m.LegalVocabTranslatorView }))
+);
+const VoiceLearningView = lazy(() =>
+  import('./views/VoiceLearningView').then((m) => ({ default: m.VoiceLearningView }))
+);
+const DailyLegalChallengeView = lazy(() =>
+  import('./views/DailyLegalChallengeView').then((m) => ({ default: m.DailyLegalChallengeView }))
+);
+const SmartSearchView = lazy(() =>
+  import('./views/SmartSearchView').then((m) => ({ default: m.SmartSearchView }))
+);
+const LearningJournalView = lazy(() =>
+  import('./views/LearningJournalView').then((m) => ({ default: m.LearningJournalView }))
+);
+const BookmarksHistoryView = lazy(() =>
+  import('./views/BookmarksHistoryView').then((m) => ({ default: m.BookmarksHistoryView }))
+);
+const ProgressTrackerView = lazy(() =>
+  import('./views/ProgressTrackerView').then((m) => ({ default: m.ProgressTrackerView }))
+);
+const AchievementsView = lazy(() =>
+  import('./views/AchievementsView').then((m) => ({ default: m.AchievementsView }))
+);
+const LegalHelpDirectoryView = lazy(() =>
+  import('./views/LegalHelpDirectoryView').then((m) => ({ default: m.LegalHelpDirectoryView }))
+);
+const ProfileSettingsView = lazy(() =>
+  import('./views/ProfileSettingsView').then((m) => ({ default: m.ProfileSettingsView }))
+);
 import { AuthSession, clearSession, loadActiveSession } from './utils/auth';
 import { canAccessModule } from './utils/rbac';
 
@@ -417,148 +462,43 @@ export default function App() {
         />
 
         <main className="mx-auto w-full max-w-[1440px] flex-1 p-4 sm:p-6 lg:p-7">
-          {activeModule === 'dashboard' && (
-            <DashboardView
-              state={state}
-              siteFilter={siteFilter}
-              onNavigate={setActiveModule}
-              onOpenReportModal={handleQuickReport}
-              darkMode={darkMode}
-            />
-          )}
-          {activeModule === 'monitoring' && (
-            <MonitoringView
-              siteFilter={siteFilter}
-              onEscalateAlert={(title, sId, area) => {
-                handleAddIncident({
-                  id: `INC-${Math.floor(2500 + Math.random() * 499)}`,
-                  title,
-                  siteId: sId,
-                  area,
-                  type: 'Environmental',
-                  severity: 'High',
-                  status: 'Open',
-                  reportedBy: user.name,
-                  reportedAt: new Date().toISOString().slice(0, 16).replace('T', ' '),
-                  description: 'Automatically escalated from Live Safety Status Monitoring alert.',
-                  immediateAction: 'Zone flagged for immediate inspection and containment.',
-                  injuries: 0,
-                  recordable: false,
-                });
-                setActiveModule('incidents');
-              }}
-            />
-          )}
-          {activeModule === 'incidents' && (
-            <IncidentsView
-              incidents={state.incidents}
-              siteFilter={siteFilter}
-              onAdd={handleAddIncident}
-              onUpdateStatus={handleUpdateIncidentStatus}
-              onUpdateRootCause={handleUpdateIncidentRootCause}
-              onEscalateCapa={handleAddCapa}
-              reportModalOpen={reportModalOpen}
-              setReportModalOpen={setReportModalOpen}
-              isAdmin={isAdmin}
-            />
-          )}
-          {activeModule === 'inspections' && (
-            <InspectionsView
-              inspections={state.inspections}
-              siteFilter={siteFilter}
-              onAdd={handleAddInspection}
-              onCreateCapa={handleAddCapa}
-            />
-          )}
-          {activeModule === 'permits' && (
-            <PermitsView
-              permits={state.permits}
-              siteFilter={siteFilter}
-              onAdd={handleAddPermit}
-              onUpdateStatus={handleUpdatePermitStatus}
-              isAdmin={isAdmin}
-            />
-          )}
-          {activeModule === 'hazards' && (
-            <HazardsView
-              hazards={state.hazards}
-              siteFilter={siteFilter}
-              onAdd={handleAddHazard}
-              isAdmin={isAdmin}
-            />
-          )}
-          {activeModule === 'risk' && (
-            <RiskAssessmentView
-              hazards={state.hazards}
-              siteFilter={siteFilter}
-              isAdmin={isAdmin}
-              onAddHazard={handleAddHazard}
-              onEscalateCapa={handleAddCapa}
-            />
-          )}
-          {activeModule === 'capa' && (
-            <CapaView
-              actions={state.capa}
-              siteFilter={siteFilter}
-              onAdd={handleAddCapa}
-              onUpdateStatus={handleUpdateCapaStatus}
-              isAdmin={isAdmin}
-            />
-          )}
-          {activeModule === 'projects' && (
-            <ProjectsView
-              projects={state.projects}
-              siteFilter={siteFilter}
-              isAdmin={isAdmin}
-              onAddProject={handleAddProject}
-              onToggleMilestone={handleToggleMilestone}
-              onUpdateProject={handleUpdateProject}
-            />
-          )}
-          {activeModule === 'readiness' && (
-            <ReadinessView
-              assessments={state.readiness}
-              siteFilter={siteFilter}
-              darkMode={darkMode}
-              onAdd={handleAddReadiness}
-            />
-          )}
-          {activeModule === 'followup' && (
-            <FollowUpChecklistView
-              state={state}
-              user={user}
-              siteFilter={siteFilter}
-              onNavigate={setActiveModule}
-            />
-          )}
-          {activeModule === 'actions' && (
-            <ActionPlanView siteFilter={siteFilter} isAdmin={isAdmin} />
-          )}
-          {activeModule === 'training' && (
-            <TrainingView
-              records={state.training}
-              siteFilter={siteFilter}
-              onRenew={handleRenewTraining}
-              isAdmin={isAdmin}
-            />
-          )}
-          {activeModule === 'assets' && (
-            <AssetsView
-              assets={state.assets}
-              siteFilter={siteFilter}
-              onInspectAsset={handleInspectAsset}
-            />
-          )}
-          {activeModule === 'emergency' && <EmergencyView />}
-          {activeModule === 'resources' && <SafetyResourcesView />}
-          {activeModule === 'reports' &&
-            (isAdmin ? <ReportsView state={state} /> : <AccessDeniedCard />)}
-          {activeModule === 'admin' &&
-            (isAdmin ? (
-              <AdminUsersView currentUser={user} onShowToast={showToast} />
-            ) : (
-              <AccessDeniedCard />
-            ))}
+          <Suspense
+            fallback={
+              <div className="flex min-h-[40vh] items-center justify-center text-sm font-medium text-slate-400">
+                Loading Casevia module…
+              </div>
+            }
+          >
+            {activeModule === 'dashboard' && <CaseviaDashboardView user={user} />}
+            {activeModule === 'monitoring' && <LegalAssistantView />}
+            {activeModule === 'incidents' && <LegalMythBusterView />}
+            {activeModule === 'inspections' && <CaseStudyExplorerView />}
+            {activeModule === 'permits' && <KnowYourRightsView />}
+            {activeModule === 'hazards' && <CyberSafetyZoneView />}
+            {activeModule === 'risk' && <DecisionSimulatorView />}
+            {activeModule === 'capa' && <LegalVocabTranslatorView />}
+            {activeModule === 'projects' && <VoiceLearningView />}
+            {activeModule === 'readiness' && <LegalQuizView />}
+            {activeModule === 'followup' && <DailyLegalChallengeView />}
+            {activeModule === 'actions' && <SmartSearchView />}
+            {activeModule === 'training' && <LegalScenariosView />}
+            {activeModule === 'assets' && <LearningJournalView />}
+            {activeModule === 'emergency' && <LegalRightsFinderView />}
+            {activeModule === 'resources' && <LegalLibraryView />}
+            {activeModule === 'reports' && <BookmarksHistoryView />}
+            {activeModule === 'progress' && <ProgressTrackerView user={user} />}
+            {activeModule === 'badges' && <AchievementsView user={user} />}
+            {activeModule === 'directory' && <LegalHelpDirectoryView />}
+            {activeModule === 'profile' && (
+              <ProfileSettingsView user={user} onShowToast={showToast} />
+            )}
+            {activeModule === 'admin' &&
+              (isAdmin ? (
+                <AdminUsersView currentUser={user} onShowToast={showToast} />
+              ) : (
+                <AccessDeniedCard />
+              ))}
+          </Suspense>
         </main>
       </div>
 

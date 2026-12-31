@@ -49,7 +49,6 @@ export function hasPermission(level: AccessLevel, permission: Permission): boole
 
 export function canAccessModule(level: AccessLevel, moduleId: ModuleId): boolean {
   if (moduleId === 'admin') return level === 'admin';
-  if (moduleId === 'reports') return level === 'admin';
   return true;
 }
 

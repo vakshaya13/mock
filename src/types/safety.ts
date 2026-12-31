@@ -16,6 +16,10 @@ export type ModuleId =
   | 'emergency'
   | 'resources'
   | 'reports'
+  | 'progress'
+  | 'badges'
+  | 'directory'
+  | 'profile'
   | 'admin';
 
 export type SiteId = 'all' | 'austin' | 'houston' | 'denver' | 'detroit';
